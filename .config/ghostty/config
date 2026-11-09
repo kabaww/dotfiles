@@ -33,14 +33,14 @@ palette = 4=#0FC5ED
 palette = 5=#a277ff
 palette = 6=#24EAF7
 palette = 7=#24EAF7
-palette = 8=#214969
-palette = 9=#E52E2E
-palette = 10=#44FFB1
-palette = 11=#FFE073
-palette = 12=#A277FF
-palette = 13=#a277ff
-palette = 14=#24EAF7
-palette = 15=#24EAF7
+palette = 8=#5A7A99
+palette = 9=#FF7070
+palette = 10=#A0FFD6
+palette = 11=#FFF3B0
+palette = 12=#7DDCF5
+palette = 13=#C9A9FF
+palette = 14=#9AF6FB
+palette = 15=#FFFFFF
 
 
 # Note=The following kitty-specific settings are not supported in ghostty:
