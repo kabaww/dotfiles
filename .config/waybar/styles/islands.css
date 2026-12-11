@@ -1,0 +1,11 @@
+/* Islands: transparent bar with rounded pills (see layout-islands.jsonc). */
+window#waybar {
+	background-color: transparent;
+}
+#island-left,
+#island-right,
+#island-right-min,
+#media {
+	background-color: @pill-color;
+	border-radius: 10px;
+}

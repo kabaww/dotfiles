@@ -1,0 +1,17 @@
+#!/bin/sh
+# Usage: waybar-style <flat|floating|islands>
+# Builds style.css (base + style), points layout.jsonc at the matching layout,
+# and restarts waybar (the layout margin/height is config-level).
+d="$HOME/.config/waybar"
+s="$1"
+if [ ! -f "$d/styles/$s.css" ] || [ ! -f "$d/styles/layout-$s.jsonc" ]; then
+	echo "usage: waybar-style <flat|floating|islands>   (current: $(cat "$d/.style" 2>/dev/null))"
+	exit 1
+fi
+cat "$d/styles/base.css" "$d/styles/$s.css" > "$d/style.css"
+ln -sf "styles/layout-$s.jsonc" "$d/layout.jsonc"
+echo "$s" > "$d/.style"
+pkill -x waybar
+sleep 0.4
+setsid -f uwsm app -- waybar >/dev/null 2>&1 </dev/null
+echo "waybar style: $s"

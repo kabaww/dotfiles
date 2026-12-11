@@ -1,0 +1,4 @@
+/* Flat: edge-to-edge translucent bar. */
+window#waybar {
+	background-color: @bar-color;
+}
