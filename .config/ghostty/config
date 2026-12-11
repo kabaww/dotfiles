@@ -5,6 +5,9 @@
 font-family=JetBrainsMono Nerd Font Mono
 font-size=12.0
 
+# none suits Hyprland (calisto). On macOS it makes a borderless window with
+# square corners, so ganymede overrides it in config.local (window-decoration=auto;
+# the titlebar stays hidden via macos-titlebar-style).
 window-decoration=none
 macos-titlebar-style=hidden
 
@@ -51,3 +54,6 @@ palette = 15=#FFFFFF
 # - visual_bell_duration
 # - cursor_text_color (ghostty uses background color for text under cursor)
 # - bold_font, italic_font, bold_italic_font (ghostty handles these automatically)
+
+# Per-machine overrides (untracked, optional; loaded after this file, so they win)
+config-file = ?config.local

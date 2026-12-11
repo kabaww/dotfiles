@@ -5,3 +5,4 @@
 .config/waybar/.style
 .config/sketchybar/.style
 .config/sketchybar/.color
+.config/ghostty/config.local
