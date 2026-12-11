@@ -44,6 +44,8 @@ tooltip label {
 #custom-gpu,
 #custom-cpu,
 #tray,
+#custom-clipboard,
+#bluetooth,
 #idle_inhibitor,
 #custom-dnd,
 #pulseaudio,
@@ -269,6 +271,8 @@ tooltip label {
 #tray > .needs-attention { color: @crit; }
 
 #idle_inhibitor,
+#custom-clipboard,
+#bluetooth,
 #custom-dnd {
 	font-size: 16px;
 	min-width: 20px;
@@ -287,6 +291,9 @@ tooltip label {
 #custom-power {
 	font-size: 20px;
 }
+
+#bluetooth.off, #bluetooth.disabled { opacity: 0.55; }
+#bluetooth.connected { color: @accent; }
 /* Islands: transparent bar with rounded pills (see layout-islands.jsonc). */
 window#waybar {
 	background-color: transparent;

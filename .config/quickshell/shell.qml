@@ -7,6 +7,8 @@ import Quickshell.Io
 ShellRoot {
 	Mixer { id: mixer }
 	PowerMenu { id: power }
+	ClipboardMenu { id: clipboard }
+	BluetoothMenu { id: bluetooth }
 
 	IpcHandler {
 		target: "mixer"
@@ -20,5 +22,19 @@ ShellRoot {
 		function toggle(): void { power.toggle() }
 		function open(): void { power.open() }
 		function close(): void { power.close() }
+	}
+
+	IpcHandler {
+		target: "clipboard"
+		function toggle(): void { clipboard.toggle() }
+		function open(): void { clipboard.show() }
+		function close(): void { clipboard.hide() }
+	}
+
+	IpcHandler {
+		target: "bluetooth"
+		function toggle(): void { bluetooth.toggle() }
+		function open(): void { bluetooth.show() }
+		function close(): void { bluetooth.hide() }
 	}
 }
