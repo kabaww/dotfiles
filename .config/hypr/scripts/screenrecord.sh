@@ -67,17 +67,12 @@ if pgrep -x "wf-recorder" > /dev/null; then
 else
     # --- Start Recording ---
 
-    # Record the current Unix timestamp
-    date +%s > "$START_TIME_FILE"
-    
     # Use slurp to select the region
     REGION=$(slurp)
     
     # Check if a region was selected (slurp returns an empty string or non-zero exit on cancel)
     if [ $? -ne 0 ] || [ -z "$REGION" ]; then
         notify-send "❌ Recording Cancelled" "No region selected." -t 2000
-        # Clean up the start time file if recording is cancelled
-        rm -f "$START_TIME_FILE"
         exit 1
     fi
 
@@ -87,6 +82,9 @@ else
     
     # Save the output file path (optional, but good for reference/debugging)
     echo "$OUTPUT_FILE" > "$OUTPUT_FILE_FILE"
+
+    # Start the clock now that the region is picked
+    date +%s > "$START_TIME_FILE"
 
     # Send start notification
     notify-send "🔴 Recording Started" "" -t 2000

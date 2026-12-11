@@ -11,9 +11,15 @@ local function assign(name, match, ws)
 	hl.window_rule({ name = name, match = match, workspace = ws .. " silent" })
 end
 assign("assign-work-browser", { class = "work-browser" }, 1)
+assign("assign-work-term", { class = "work-term" }, 1)
 assign("assign-tmux-dev", { title = "tmux-dev" }, 2)
 assign("assign-dev-browser", { class = "dev-browser" }, 3)
 assign("assign-chill-browser", { class = "chill-browser" }, 4)
+assign("assign-spotify-player", { class = "spotify-player" }, 4)
+
+-- Starting positions (only apply when these windows float)
+hl.window_rule({ name = "move-right-browsers", match = { class = "^(dev-browser|chill-browser)$" }, move = "monitor_w*0.5 0" })
+hl.window_rule({ name = "move-left-apps", match = { class = "^(work-browser|legcord)$" }, move = "0 0" })
 
 -- Floating
 hl.window_rule({ name = "float-flameshot", match = { class = "flameshot" }, float = true })

@@ -14,7 +14,7 @@ Check which machine you are on (`uname -s`, `hostname`) before changing anything
 - `git fetch` only updates `FETCH_HEAD` (no remote-tracking refs). Compare with `git ls-remote origin refs/heads/master` or `FETCH_HEAD`.
 - Commit/push only when asked. Never force-push. Commits end with the Co-Authored-By line given by the harness.
 - Pre-commit hook (`~/.dotfiles/hooks/pre-commit`, not synced) runs `hl-check` when `.config/hypr/` is staged.
-- Don't commit `.zshrc.local`, `~/.gitconfig`, `.config/tmux/plugins/`, `.config/waybar/style.css` (all ignored or untracked on purpose). Check `.zshrc` diffs: the user sometimes has unrelated local edits.
+- Don't commit `.zshrc.local`, `~/.gitconfig`, `.config/tmux/plugins/`, `.config/waybar/style.css`, `layout.jsonc`, `.style` (all ignored or untracked on purpose). Check `.zshrc` diffs: the user sometimes has unrelated local edits.
 
 ## Shared vs per-machine
 - Shared: `.zshrc`, `.p10k.zsh`, tmux, kitty, ghostty, `.claude/statusline.sh`.

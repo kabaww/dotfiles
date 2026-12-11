@@ -38,9 +38,11 @@ PanelWindow {
 	onVisibleChanged: if (!visible) closedAt = Date.now()
 	Component.onCompleted: win.screen = pickScreen()
 
-	function pick(i) {
+	// Select by row AND text: if something was copied while the popup was open,
+	// the rows have shifted and clip-select.sh finds the item by its text instead.
+	function pick(item) {
 		hide()
-		Quickshell.execDetached(["copyq", "select", String(i)])
+		Quickshell.execDetached([Quickshell.env("HOME") + "/.config/quickshell/scripts/clip-select.sh", String(item.i), item.t])
 	}
 
 	HyprlandFocusGrab { windows: [win]; active: win.visible; onCleared: win.hide() }
@@ -101,6 +103,7 @@ PanelWindow {
 						id: txt
 						anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; margins: 10 }
 						text: row.modelData.t.replace(/\s+/g, " ").trim()
+						textFormat: Text.PlainText // clipboard text may look like HTML: never render it
 						font.family: Theme.font; font.pixelSize: 12; color: Theme.text
 						elide: Text.ElideRight
 						maximumLineCount: 2
@@ -110,7 +113,7 @@ PanelWindow {
 						id: ma
 						anchors.fill: parent
 						hoverEnabled: true
-						onClicked: win.pick(row.modelData.i)
+						onClicked: win.pick(row.modelData)
 					}
 				}
 			}

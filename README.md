@@ -31,7 +31,7 @@ dotconf checkout        # if it complains about existing files, move them aside 
 Then, per machine:
 
 - **Both:** install oh-my-zsh + powerlevel10k, a Nerd Font (JetBrainsMono Nerd Font), and tmux plugins via TPM (`prefix + I`; plugins are not tracked).
-- **calisto:** install Hyprland, waybar, quickshell, uwsm, dunst, copyq, blueman; run `waybar-style islands` once (the generated `~/.config/waybar/style.css` is gitignored); run `hl-check` after any Hyprland edit.
+- **calisto:** install Hyprland, waybar, quickshell, uwsm, dunst, copyq, blueman; run `waybar-style islands` once (it generates the gitignored `style.css`, `layout.jsonc` and `.style`); run `hl-check` after any Hyprland edit.
 - **ganymede:** install yabai, sketchybar, borders, aerospace.
 
 ## How the two machines share files
@@ -56,7 +56,7 @@ Then, per machine:
 
 ## Not tracked on purpose
 
-`.zshrc.local`, `.config/tmux/plugins/`, the generated `.config/waybar/style.css`, `~/.gitconfig`.
+`.zshrc.local`, `.config/tmux/plugins/`, the generated `.config/waybar/style.css`, `layout.jsonc` and `.style` (all written by `waybar-style`), `~/.gitconfig`.
 
 ## Known gap
 

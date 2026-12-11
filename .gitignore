@@ -1,3 +1,5 @@
 .zshrc.local
 .config/tmux/plugins/
 .config/waybar/style.css
+.config/waybar/layout.jsonc
+.config/waybar/.style

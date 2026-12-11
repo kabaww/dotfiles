@@ -66,14 +66,22 @@
   // Every module is empty (hidden) when no player is running.
   "group/media": {
     "orientation": "horizontal",
-    "modules": ["custom/media-prev", "custom/media-play", "custom/media-next", "group/media-name"],
+    "modules": ["custom/media-prev", "custom/media-play", "custom/media-next", "group/media-name", "custom/media-watch"],
+  },
+  // Hidden: runs the one playerctl poll loop that feeds the modules below (signal 9).
+  "custom/media-watch": {
+    "format": "{}",
+    "tooltip": false,
+    "exec": "~/.config/waybar/scripts/media.sh watch",
+    "return-type": "json",
   },
   "custom/media-prev": {
     "format": "{}",
     "tooltip": false,
     "exec": "~/.config/waybar/scripts/media.sh prev",
     "return-type": "json",
-    "interval": 2,
+    "interval": "once",
+    "signal": 9, // sent by the media-watch loop on change
     "on-click": "playerctl previous",
   },
   "custom/media-play": {
@@ -81,7 +89,8 @@
     "tooltip": false,
     "exec": "~/.config/waybar/scripts/media.sh play",
     "return-type": "json",
-    "interval": 1,
+    "interval": "once",
+    "signal": 9, // sent by the media-watch loop on change
     "on-click": "playerctl play-pause",
   },
   "custom/media-next": {
@@ -89,7 +98,8 @@
     "tooltip": false,
     "exec": "~/.config/waybar/scripts/media.sh next",
     "return-type": "json",
-    "interval": 2,
+    "interval": "once",
+    "signal": 9, // sent by the media-watch loop on change
     "on-click": "playerctl next",
   },
   "group/media-name": {
@@ -105,7 +115,8 @@
     "justify": "left",
     "exec": "~/.config/waybar/scripts/media.sh title",
     "return-type": "json",
-    "interval": 1,
+    "interval": "once",
+    "signal": 9, // sent by the media-watch loop on change
     "on-click": "playerctl play-pause",
     "on-scroll-up": "playerctl position 5+",
     "on-scroll-down": "playerctl position 5-",
@@ -119,7 +130,8 @@
     "justify": "left",
     "exec": "~/.config/waybar/scripts/media.sh artist",
     "return-type": "json",
-    "interval": 1,
+    "interval": "once",
+    "signal": 9, // sent by the media-watch loop on change
     "on-click": "playerctl play-pause",
     "on-scroll-up": "playerctl position 5+",
     "on-scroll-down": "playerctl position 5-",

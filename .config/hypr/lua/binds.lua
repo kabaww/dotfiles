@@ -9,7 +9,7 @@ hl.bind(mod .. " + SPACE", hl.dsp.exec_cmd("vicinae toggle"))
 hl.bind(mod .. " + B", hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/launch_zen.sh"))
 hl.bind(mod .. " + period", hl.dsp.exec_cmd("emote"))
 hl.bind(mod .. " + SHIFT + C", hl.dsp.exec_cmd('hyprpicker | tr -d "\\n" | wl-copy'))
-hl.bind(mod .. " + SHIFT + R", hl.dsp.exec_cmd("pkill waybar; uwsm app -- waybar"))
+hl.bind(mod .. " + SHIFT + R", hl.dsp.exec_cmd("pkill -x waybar; sleep 0.4; uwsm app -- waybar"))
 hl.bind("Print", hl.dsp.exec_cmd("flameshot gui"))
 hl.bind(mod .. " + Print", hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/screenrecord.sh"))
 
@@ -17,6 +17,7 @@ hl.bind(mod .. " + Print", hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/screenrec
 hl.bind(mod .. " + W", hl.dsp.exec_cmd("$HOME/.config/hypr/scripts/confirm_killactive.sh"))
 hl.bind(mod .. " + SHIFT + W", hl.dsp.window.close())
 hl.bind(mod .. " + P", hl.dsp.window.pseudo())
+hl.bind(mod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle
 hl.bind(mod .. " + F", hl.dsp.window.fullscreen())
 hl.bind(mod .. " + SHIFT + F", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })

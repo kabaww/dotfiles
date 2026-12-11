@@ -6,7 +6,7 @@ import Quickshell.Hyprland
 
 // Full-screen power menu. Keys: L lock, E logout, S suspend, H hibernate,
 // R reboot, P shutdown; arrows + Enter; Esc / click outside closes.
-// Reboot and shutdown need a second press to confirm.
+// Logout, reboot and shutdown need a second press to confirm.
 PanelWindow {
 	id: win
 
@@ -23,7 +23,7 @@ PanelWindow {
 
 	readonly property var actions: [
 		{ icon: Theme.lock,      label: "Lock",      hint: "L", key: Qt.Key_L, danger: false, cmd: "pidof hyprlock || hyprlock" },
-		{ icon: Theme.logout,    label: "Logout",    hint: "E", key: Qt.Key_E, danger: false, cmd: "hyprctl dispatch 'hl.dsp.exit()'" },
+		{ icon: Theme.logout,    label: "Logout",    hint: "E", key: Qt.Key_E, danger: true, cmd: "hyprctl dispatch 'hl.dsp.exit()'" },
 		{ icon: Theme.sleep,     label: "Suspend",   hint: "S", key: Qt.Key_S, danger: false, cmd: "systemctl suspend" },
 		{ icon: Theme.hibernate, label: "Hibernate", hint: "H", key: Qt.Key_H, danger: false, cmd: "systemctl hibernate" },
 		{ icon: Theme.restart,   label: "Reboot",    hint: "R", key: Qt.Key_R, danger: true,  cmd: "systemctl reboot" },
