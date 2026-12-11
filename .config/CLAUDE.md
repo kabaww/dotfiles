@@ -1,5 +1,7 @@
 # Dotfiles repo (read this first)
 
+> Lives in `~/.config` (not `~`) so it is not loaded in every project under `$HOME`. Paths below are relative to `$HOME`.
+
 `$HOME` is the work tree of a **bare repo** at `~/.dotfiles`, shared by two machines:
 - **calisto**: Arch Linux, Hyprland. Details in `.config/hypr/CLAUDE.md`.
 - **ganymede**: macOS (yabai/aerospace/sketchybar/borders). Not configurable from calisto; do not assume Linux tools exist there.

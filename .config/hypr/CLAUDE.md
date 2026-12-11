@@ -1,6 +1,6 @@
 # Hyprland config (baseline)
 
-> **calisto (Arch Linux) only.** Repo-wide rules (bare repo, commits, shared vs per-machine files) are in `~/CLAUDE.md`.
+> **calisto (Arch Linux) only.** Repo-wide rules (bare repo, commits, shared vs per-machine files) are in `~/.config/CLAUDE.md`.
 
 Hyprland 0.57.x, **Lua config**, run under **uwsm** (greetd → `uwsm start hyprland-uwsm.desktop`). Two monitors (DP-3 1080p@144 left, HDMI-A-1 1080p@60 right), NVIDIA. Dotfiles are tracked with the bare repo alias: `dotconf` (`git --git-dir=$HOME/.dotfiles --work-tree=$HOME`).
 

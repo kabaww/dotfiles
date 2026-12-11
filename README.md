@@ -51,6 +51,7 @@ Then, per machine:
 | `.config/sketchybar/`, `yabai/`, `borders/`, `.aerospace.toml` | macOS desktop |
 | `.config/tmux/`, `kitty/`, `ghostty/`, `dunst/` | Terminal and notifications |
 | `.local/bin/` | Small helpers: `hl-check`, `waybar-style` |
+| `.config/CLAUDE.md` | Repo-wide notes for Claude Code (kept out of `~` so it is not loaded in every project) |
 | `.claude/statusline.sh` | Claude Code status line (add `statusLine` to `~/.claude/settings.json` to use it) |
 
 ## Not tracked on purpose
