@@ -94,11 +94,20 @@ tooltip label {
 }
 
 /* Fixed width: text is left-aligned so the buttons never move between songs. */
-#media-name {
+/* Spacing + divider live on the title/artist modules, NOT on #media-name: a
+   group box keeps its own padding/border even when all its modules are hidden,
+   which left an empty pill in the bar with nothing playing. */
+#custom-media-title,
+#custom-media-artist {
 	margin-left: 6px;
 	padding-left: 12px;
 	padding-right: 10px;
 	border-left: 1px solid rgba(255, 255, 255, 0.15);
+}
+/* Keep the progress line to the text width (it would otherwise span the padding). */
+#custom-media-artist {
+	background-origin: content-box;
+	background-clip: content-box;
 }
 #custom-media-title,
 #custom-media-artist {
