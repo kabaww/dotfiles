@@ -1,0 +1,241 @@
+// Shared module definitions. Bars (config.jsonc) pick which ones to show.
+{
+  // ---- Island groups (backgrounds only appear in the "islands" style) ----
+  "group/island-left": {
+    "orientation": "horizontal",
+    "modules": ["custom/archlogo", "hyprland/workspaces", "hyprland/window"],
+  },
+  "group/island-right": {
+    "orientation": "horizontal",
+    "modules": [
+      "network",
+      "disk",
+      "memory",
+      "custom/gpu",
+      "custom/cpu",
+      "tray",
+      "idle_inhibitor",
+      "custom/dnd",
+      "pulseaudio",
+      "clock",
+      "custom/power",
+    ],
+  },
+  "group/island-right-min": {
+    "orientation": "horizontal",
+    "modules": ["clock"],
+  },
+
+  // ---- Left ----
+  "custom/archlogo": {
+    "format": "󰣇",
+    "tooltip": false,
+  },
+  "hyprland/workspaces": {
+    "format": "{icon} {name}",
+    "all-outputs": true,
+    "format-icons": {
+      "1": "<span color='#00dafc'>1</span>",
+      "2": "<span color='#00dafc'>2</span>",
+      "3": "<span color='#00dafc'>3</span>",
+      "4": "<span color='#00dafc'>4</span>",
+      "5": "<span color='#00dafc'>5</span>",
+      "work": "<span color='#00dafc'>1</span>",
+      "code": "<span color='#00dafc'>2</span>",
+      "edit": "<span color='#00dafc'>3</span>",
+      "chill": "<span color='#00dafc'>4</span>",
+      "comms": "<span color='#00dafc'>5</span>",
+      "default": "",
+    },
+    "move-to-monitor": true,
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'",
+  },
+  "hyprland/window": {
+    "format": "{}",
+    "rewrite": {
+      "^(.+)$": "./$1",
+    },
+    "separate-outputs": true,
+    "max-length": 40,
+  },
+
+  // ---- Center: "now playing" card  [prev][play/pause][next] | title / artist ----
+  // Every module is empty (hidden) when no player is running.
+  "group/media": {
+    "orientation": "horizontal",
+    "modules": ["custom/media-prev", "custom/media-play", "custom/media-next", "group/media-name"],
+  },
+  "custom/media-prev": {
+    "format": "{}",
+    "tooltip": false,
+    "exec": "~/.config/waybar/scripts/media.sh prev",
+    "return-type": "json",
+    "interval": 2,
+    "on-click": "playerctl previous",
+  },
+  "custom/media-play": {
+    "format": "{}",
+    "tooltip": false,
+    "exec": "~/.config/waybar/scripts/media.sh play",
+    "return-type": "json",
+    "interval": 1,
+    "on-click": "playerctl play-pause",
+  },
+  "custom/media-next": {
+    "format": "{}",
+    "tooltip": false,
+    "exec": "~/.config/waybar/scripts/media.sh next",
+    "return-type": "json",
+    "interval": 2,
+    "on-click": "playerctl next",
+  },
+  "group/media-name": {
+    "orientation": "vertical",
+    "modules": ["custom/media-title", "custom/media-artist"],
+  },
+  "custom/media-title": {
+    "format": "{}",
+    "tooltip": false,
+    "escape": true,
+    "max-length": 26,
+    "align": 0,
+    "justify": "left",
+    "exec": "~/.config/waybar/scripts/media.sh title",
+    "return-type": "json",
+    "interval": 1,
+    "on-click": "playerctl play-pause",
+    "on-scroll-up": "playerctl position 5+",
+    "on-scroll-down": "playerctl position 5-",
+  },
+  "custom/media-artist": {
+    "format": "{}",
+    "tooltip": false,
+    "escape": true,
+    "max-length": 32,
+    "align": 0,
+    "justify": "left",
+    "exec": "~/.config/waybar/scripts/media.sh artist",
+    "return-type": "json",
+    "interval": 1,
+    "on-click": "playerctl play-pause",
+    "on-scroll-up": "playerctl position 5+",
+    "on-scroll-down": "playerctl position 5-",
+  },
+
+  // ---- Right: two-line stat blocks (dim "NAME usage%" over the value) ----
+  "network": {
+    "interval": 5,
+    "interface": "enp6s0",
+    "format": "↑ {bandwidthUpBytes}\n↓ {bandwidthDownBytes}",
+    "justify": "left",
+    "tooltip": false,
+  },
+  "disk": {
+    "interval": 120,
+    "format": "<span size=\"6144\" alpha=\"65%\">DISK {percentage_used}%</span>\n{specific_free:0.0f}GB",
+    "tooltip-format": "{used} used of {total}\n{free} free",
+    "unit": "GB",
+    "paths": ["/"],
+    "justify": "center",
+    "states": {
+      "warning": 80,
+      "critical": 90,
+    },
+  },
+  "memory": {
+    "interval": 5,
+    "format": "<span size=\"6144\" alpha=\"65%\">RAM FREE</span>\n{avail:0.1f}GB",
+    "tooltip-format": "{used:0.1f} GiB used of {total:0.1f} GiB\n{avail:0.1f} GiB available",
+    "justify": "center",
+    "states": {
+      "warning": 75,
+      "critical": 90,
+    },
+  },
+  "custom/gpu": {
+    "interval": 3,
+    "exec": "~/.config/waybar/scripts/stat.sh gpu",
+    "return-type": "json",
+    "format": "{}",
+    "justify": "center",
+  },
+  "custom/cpu": {
+    "interval": 3,
+    "exec": "~/.config/waybar/scripts/stat.sh cpu",
+    "return-type": "json",
+    "format": "{}",
+    "justify": "center",
+  },
+
+  // ---- Right: system toggles ----
+  "tray": {
+    "icon-size": 16,
+    "spacing": 8,
+  },
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "󰅶",
+      "deactivated": "󰾪",
+    },
+    "tooltip-format-activated": "Idle inhibited: screen will not lock or sleep\nClick to allow idle again",
+    "tooltip-format-deactivated": "Idle allowed (hypridle active)\nClick to keep the screen awake",
+  },
+  "custom/dnd": {
+    "exec": "~/.config/waybar/scripts/dnd.sh status",
+    "return-type": "json",
+    "format": "{}",
+    "interval": 5,
+    "signal": 8,
+    "on-click": "~/.config/waybar/scripts/dnd.sh toggle",
+    "on-click-right": "dunstctl history-pop",
+    "on-click-middle": "dunstctl close-all",
+  },
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰝛 {volume}%",
+    "format-source-muted": "󰖁",
+    "tooltip-format": "{desc}\nClick: mixer · Middle: next output · Right: mute · Scroll: volume",
+    "on-click": "qs ipc call mixer toggle",
+    "on-click-middle": "~/.config/waybar/scripts/audio-output.sh cycle",
+    "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-scroll-up": "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+",
+    "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
+    "format-icons": {
+      "hdmi": "󰡁",
+      "headphone": "󰋋",
+      "bluetooth": "󰂯",
+      "speaker": "󰕾",
+      "default": "󰕾",
+    },
+  },
+  "clock": {
+    "interval": 60,
+    "format": "{:%a %b %d  %I:%M %p}",
+    "tooltip-format": "<tt><small>{calendar}</small></tt>",
+    "calendar": {
+      "mode": "year",
+      "mode-mon-col": 3,
+      "weeks-pos": "right",
+      "on-scroll": 1,
+      "format": {
+        "months": "<span color='#ffead3'><b>{}</b></span>",
+        "days": "<span color='#ecc6d9'><b>{}</b></span>",
+        "weeks": "<span color='#99ffdd'><b>W{}</b></span>",
+        "weekdays": "<span color='#ffcc66'><b>{}</b></span>",
+        "today": "<span color='#ff6699'><b><u>{}</u></b></span>",
+      },
+    },
+    "actions": {
+      "on-click-right": "mode",
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down",
+    },
+  },
+  "custom/power": {
+    "format": "\uf011",
+    "tooltip": false,
+    "on-click": "qs ipc call power toggle",
+  },
+}

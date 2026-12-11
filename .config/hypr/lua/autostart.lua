@@ -12,6 +12,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("uwsm app -- hypridle")
 	hl.exec_cmd("uwsm app -- hyprsunset")
 	hl.exec_cmd("uwsm app -- vicinae server")
+	hl.exec_cmd("uwsm app -- qs") -- popups: volume mixer + power menu (IPC: qs ipc call mixer|power toggle)
 	hl.exec_cmd("uwsm app -- copyq --start-server")
 	hl.exec_cmd("uwsm app -- /usr/lib/goa-daemon --replace")
 	-- hyprpolkitagent is already an enabled systemd user service.
@@ -27,4 +28,7 @@ hl.on("hyprland.start", function()
 	-- Workspace 4: Zen (chill profile)
 	hl.exec_cmd("uwsm app -- " .. p.browser .. ' -P "kabaww-chill" --name "chill-browser"')
 	-- Workspace 5: intentionally empty (comms clients being refactored)
+
+	-- Land each monitor on its intended workspace (DP-3 -> 1, HDMI-A-1 -> 4).
+	hl.exec_cmd("$HOME/.config/hypr/scripts/initial-focus.sh")
 end)

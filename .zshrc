@@ -17,6 +17,7 @@ export ZSH="$HOME/.oh-my-zsh"
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
 ZSH_THEME="powerlevel10k/powerlevel10k"
 
+
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME=random will cause zsh to load
 # a theme from this variable instead of looking in $ZSH/themes/
@@ -183,3 +184,8 @@ if [[ ":$PATH:" != *":$SWIFTLY_BIN_DIR:"* ]]; then
 fi
 
 export XDG_DATA_DIRS="/usr/local/share:${XDG_DATA_DIRS}"
+
+setopt HIST_FCNTL_LOCK
+setopt INC_APPEND_HISTORY
+setopt EXTENDED_HISTORY
+setopt HIST_IGNORE_DUPS

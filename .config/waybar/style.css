@@ -1,7 +1,12 @@
+/* Shared by every style. style.css = base.css + <style>.css (see scripts/waybar-style). */
 @define-color bar-color rgba(0, 31, 48, 0.5);
+@define-color pill-color rgba(0, 31, 48, 0.62);
 @define-color workspace-bg-visible #005470;
 @define-color workspace-bg-notempty #003547;
 @define-color workspace-bg-active #2A675A;
+@define-color accent #00dafc;
+@define-color warn #ffcc66;
+@define-color crit #ff6699;
 
 * {
 	font-family: SF Pro Display, sans-serif;
@@ -13,135 +18,283 @@
 	min-height: 0;
 }
 
-window#waybar {
-	background-color: @bar-color;
+tooltip {
+	background-color: rgba(0, 31, 48, 0.95);
+	border-radius: 8px;
 }
-
-.module {
-	/* background-color: red; */
-}
-
-.modules-left *,
-.modules-right * {
-	margin: 0 5px 0 5px;
-}
-
-#custom-media-next,
-#custom-media-prev {
-	font-size: 14px;
-}
-
-#custom-media-title {
-	/* font-size: 8px; */
-	margin-bottom: -2px;
-	padding: 0 10px;
-}
-
-#custom-media-artist {
-	font-size: 8px;
-}
-
-#media-name {
-	padding-top: 3px;
-}
-
-
-#custom-gpu-label,
-#custom-disk-label,
-#custom-memory-label,
-#custom-cpu-label {
-	font-size: 8px;
+tooltip label {
 	font-weight: normal;
-	margin-bottom: -2px;
+	padding: 2px 4px;
 }
 
-#custom-gpu,
+/* Groups carry the (optional) background; modules carry their own spacing. */
+#island-left,
+#island-right,
+#island-right-min {
+	padding: 0 8px;
+}
+
+#custom-archlogo,
+#workspaces,
+#window,
+#media,
+#network,
 #disk,
 #memory,
-#cpu {
-	font-weight: bold;
-	letter-spacing: -1px;
+#custom-gpu,
+#custom-cpu,
+#tray,
+#idle_inhibitor,
+#custom-dnd,
+#pulseaudio,
+#clock,
+#custom-power {
+	margin: 0 5px;
 }
 
-
-#gpugrp,
-#networkgrp,
-#diskgrp,
-#memorygrp,
-#cpugrp {
-	min-width: 40px;
-	padding-top: 4px;
-	/* background-color: purple; */
+/* ---- Left ---- */
+#custom-archlogo {
+	font-size: 24px;
 }
 
-#networkgrp {
-	min-width: 70px;
+#workspaces button {
+	margin: 0.4em 0.15em;
+	padding: 0 8px;
+	border-radius: 6px;
+}
+#workspaces button.visible { background-color: @workspace-bg-visible; }
+#workspaces button.hosting-monitor { background-color: @workspace-bg-notempty; }
+#workspaces button.empty { background-color: rgba(0, 0, 0, 0); }
+#workspaces button.active { background-color: @workspace-bg-active; }
+
+#window {
+	font-family: SF Mono, monospace;
+	font-size: 14px;
 }
 
-#network.up {
-	margin-bottom: -2px;
+/* ---- Center: "now playing" card ----
+   [prev][play/pause][next] | title / artist, with a progress line under the artist. */
+#custom-media-prev,
+#custom-media-play,
+#custom-media-next {
+	font-size: 16px;
+	padding: 0 8px;
+	border-radius: 6px;
+}
+#custom-media-play {
+	font-size: 20px;
+	color: @accent;
+}
+#custom-media-prev:hover,
+#custom-media-play:hover,
+#custom-media-next:hover {
+	background-color: rgba(255, 255, 255, 0.1);
 }
 
-#network.down {
-	margin-top: -2px;
+/* Fixed width: text is left-aligned so the buttons never move between songs. */
+#media-name {
+	margin-left: 6px;
+	padding-left: 12px;
+	padding-right: 10px;
+	border-left: 1px solid rgba(255, 255, 255, 0.15);
 }
-
-#network {
-	min-width: 40px;
-	font-size: 10px;
+#custom-media-title,
+#custom-media-artist {
+	min-width: 210px;
 }
-
-#network.down span {
+#custom-media-title {
 	font-size: 12px;
+	padding-top: 1px;
 }
+#custom-media-artist {
+	font-size: 10px;
+	font-weight: normal;
+	opacity: 0.75;
+	padding-bottom: 4px;
+}
+#custom-media-title.paused,
+#custom-media-artist.paused {
+	opacity: 0.45;
+}
+#custom-media-play.paused {
+	color: white;
+}
+
+/* Progress line (classes p0..p100 come from scripts/media.sh) */
+#custom-media-artist.p0 {
+	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
+	background-repeat: no-repeat;
+	background-position: left bottom, left bottom;
+	background-size: 0% 2px, 100% 2px;
+}
+#custom-media-artist.p5 {
+	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
+	background-repeat: no-repeat;
+	background-position: left bottom, left bottom;
+	background-size: 5% 2px, 100% 2px;
+}
+#custom-media-artist.p10 {
+	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
+	background-repeat: no-repeat;
+	background-position: left bottom, left bottom;
+	background-size: 10% 2px, 100% 2px;
+}
+#custom-media-artist.p15 {
+	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
+	background-repeat: no-repeat;
+	background-position: left bottom, left bottom;
+	background-size: 15% 2px, 100% 2px;
+}
+#custom-media-artist.p20 {
+	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
+	background-repeat: no-repeat;
+	background-position: left bottom, left bottom;
+	background-size: 20% 2px, 100% 2px;
+}
+#custom-media-artist.p25 {
+	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
+	background-repeat: no-repeat;
+	background-position: left bottom, left bottom;
+	background-size: 25% 2px, 100% 2px;
+}
+#custom-media-artist.p30 {
+	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
+	background-repeat: no-repeat;
+	background-position: left bottom, left bottom;
+	background-size: 30% 2px, 100% 2px;
+}
+#custom-media-artist.p35 {
+	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
+	background-repeat: no-repeat;
+	background-position: left bottom, left bottom;
+	background-size: 35% 2px, 100% 2px;
+}
+#custom-media-artist.p40 {
+	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
+	background-repeat: no-repeat;
+	background-position: left bottom, left bottom;
+	background-size: 40% 2px, 100% 2px;
+}
+#custom-media-artist.p45 {
+	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
+	background-repeat: no-repeat;
+	background-position: left bottom, left bottom;
+	background-size: 45% 2px, 100% 2px;
+}
+#custom-media-artist.p50 {
+	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
+	background-repeat: no-repeat;
+	background-position: left bottom, left bottom;
+	background-size: 50% 2px, 100% 2px;
+}
+#custom-media-artist.p55 {
+	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
+	background-repeat: no-repeat;
+	background-position: left bottom, left bottom;
+	background-size: 55% 2px, 100% 2px;
+}
+#custom-media-artist.p60 {
+	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
+	background-repeat: no-repeat;
+	background-position: left bottom, left bottom;
+	background-size: 60% 2px, 100% 2px;
+}
+#custom-media-artist.p65 {
+	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
+	background-repeat: no-repeat;
+	background-position: left bottom, left bottom;
+	background-size: 65% 2px, 100% 2px;
+}
+#custom-media-artist.p70 {
+	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
+	background-repeat: no-repeat;
+	background-position: left bottom, left bottom;
+	background-size: 70% 2px, 100% 2px;
+}
+#custom-media-artist.p75 {
+	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
+	background-repeat: no-repeat;
+	background-position: left bottom, left bottom;
+	background-size: 75% 2px, 100% 2px;
+}
+#custom-media-artist.p80 {
+	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
+	background-repeat: no-repeat;
+	background-position: left bottom, left bottom;
+	background-size: 80% 2px, 100% 2px;
+}
+#custom-media-artist.p85 {
+	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
+	background-repeat: no-repeat;
+	background-position: left bottom, left bottom;
+	background-size: 85% 2px, 100% 2px;
+}
+#custom-media-artist.p90 {
+	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
+	background-repeat: no-repeat;
+	background-position: left bottom, left bottom;
+	background-size: 90% 2px, 100% 2px;
+}
+#custom-media-artist.p95 {
+	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
+	background-repeat: no-repeat;
+	background-position: left bottom, left bottom;
+	background-size: 95% 2px, 100% 2px;
+}
+#custom-media-artist.p100 {
+	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
+	background-repeat: no-repeat;
+	background-position: left bottom, left bottom;
+	background-size: 100% 2px, 100% 2px;
+}
+
+/* ---- Right: two-line stat blocks ---- */
+#network,
+#disk,
+#memory,
+#custom-gpu,
+#custom-cpu {
+	font-size: 12px;
+	min-width: 56px;
+	padding-top: 2px;
+}
+#network { font-size: 10px; min-width: 66px; }
+#disk { min-width: 76px; }
+
+#custom-gpu.high, #custom-cpu.high, #memory.warning, #disk.warning { color: @warn; }
+#custom-gpu.critical, #custom-cpu.critical, #memory.critical, #disk.critical { color: @crit; }
+
+/* ---- Right: toggles ---- */
+#tray > .passive { opacity: 0.5; }
+#tray > .needs-attention { color: @crit; }
+
+#idle_inhibitor,
+#custom-dnd {
+	font-size: 16px;
+	min-width: 20px;
+}
+#idle_inhibitor.deactivated { opacity: 0.55; }
+#idle_inhibitor.activated { color: @accent; }
+#custom-dnd.on { opacity: 0.55; }
+#custom-dnd.dnd { color: @warn; }
 
 #clock {
-	padding-left: 10px;
-	padding-right: 10px;
 	font-family: SF Mono, monospace;
-	font-weight: bold;
 	font-size: 14px;
+	padding: 0 4px;
 }
 
 #custom-power {
 	font-size: 20px;
-	padding-right: 10px;
 }
-
-#custom-archlogo {
-	font-size: 24px;
-	padding-left: 15px;
+/* Islands: transparent bar with rounded pills (see layout-islands.jsonc). */
+window#waybar {
+	background-color: transparent;
 }
-
-#window * {
-	font-size: 14px;
-	font-family: SF Mono, monospace;
-	font-weight: bold;
-}
-
-
-
-
-
-
-#workspaces button.visible {
-	background-color: @workspace-bg-visible
-}
-
-#workspaces button.hosting-monitor {
-	background-color: @workspace-bg-notempty
-}
-
-#workspaces button.empty {
-	background-color: rgba(0, 0, 0, 0)
-}
-
-
-#workspaces button.active {
-	background-color: @workspace-bg-active
-}
-
-#workspaces button {
-	margin: 0.4em 0.2em;
-	/* background-color: rgba(0,0,0,0); */
+#island-left,
+#island-right,
+#island-right-min,
+#media {
+	background-color: @pill-color;
+	border-radius: 10px;
 }

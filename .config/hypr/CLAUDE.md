@@ -35,6 +35,35 @@ Hyprland 0.57.x, **Lua config**, run under **uwsm** (greetd → `uwsm start hypr
 - Prefers Flameshot (built-in editor); Satty is the suggested Shottr-like alternative (not installed).
 - Don't run untested dispatchers on the live session; verify offline first.
 
+## Waybar (`~/.config/waybar/`)
+- **Structure:** `config.jsonc` = two bars (full bar on DP-3, minimal bar on HDMI-A-1: logo/workspaces/window + clock). Both `include` `modules.jsonc` (all module definitions) and `layout.jsonc` (a symlink to `styles/layout-<style>.jsonc`: height/margin). Output names are hardcoded; update them if monitors change.
+- **Styles:** `style.css` is GENERATED (`styles/base.css` + `styles/<style>.css`). Switch with `scripts/waybar-style <flat|floating|islands>` (also restarts waybar). Edit `styles/*.css`, not `style.css`; the current style is in `.style`. After editing `base.css` re-run `waybar-style $(cat ~/.config/waybar/.style)`.
+- **Hyprland coupling:** the `blur-waybar` layer rule uses `ignore_alpha = 0.3` so blur follows the rounded/transparent shapes (floating/islands).
+- **Scripts:** `media.sh` (prev|play|next|title|artist; "now playing card": controls left, divider, fixed-width left-aligned text, progress line), `stat.sh` (cpu|gpu: dim "NAME usage%" over temp, class high/critical), `dnd.sh` (dunst status|toggle, waybar signal 8), `audio-output.sh` (cycle | set <sink>, no UI; used by middle-click and the mixer), `waybar-style`. Volume click -> `qs ipc call mixer toggle`; power button -> `qs ipc call power toggle` (see Quickshell).
+- **Gotchas:**
+  - Waybar `class` in JSON must be an array (`["playing","p35"]`); a space-separated string is treated as ONE class name and silently matches nothing. The media progress line is CSS `background-size` driven by classes `p0..p100` (step 5, generated into `styles/base.css`) set on `custom/media-artist` from `playerctl` position/`mpris:length`.
+  - Media/stat/dnd scripts emit JSON via `jq` (titles can contain quotes/`&`); empty text hides a module, which is how media disappears with no player. Media modules use `"escape": true`.
+  - Stat blocks are single modules with a two-line Pango format (`<span size="6144" alpha="65%">NAME</span>\nvalue`, `justify: center`). Do NOT go back to vertical `group/*` label+value stacks: GTK puts the label in the top half and value in the bottom half, so the block rides high.
+  - Spacing is `margin: 0 5px` on module ids; never descendant selectors like `.modules-left *`. Island group backgrounds must not have their own margin/padding that survives when empty (the center `#media` pill is zero-width when no player).
+  - `custom/power` glyph is `"\uf011"` (a literal private-use glyph gets lost when writing the file via heredoc).
+  - `hypridle` honors the Wayland idle-inhibit protocol, which is what the `idle_inhibitor` module toggles.
+- **Testing without side effects:** capture with `grim -g "0,0 1920x50" out.png` (DP-3) / `"1920,0 ..."` (HDMI-A-1); to see media states, launch waybar with a fake `playerctl` earlier on PATH. When killing test processes use PIDs, never `pkill -f` with a pattern that appears in your own command line.
+- Startup log shows a harmless "Requested height: 30 is less than the minimum height: 48" warning.
+- Restart after config (not CSS) changes: `pkill -x waybar; setsid -f uwsm app -- waybar`.
+
+## Quickshell (`~/.config/quickshell/`) — popups, NOT the bar
+rofi has been removed from the setup. Quickshell (QML) runs as a daemon (`uwsm app -- qs` in autostart) and draws two popups, toggled over IPC from waybar:
+- `Mixer.qml` — master volume, per-app volume sliders + mute, output switcher. `qs ipc call mixer toggle|open|close`.
+- `PowerMenu.qml` — full-screen overlay: Lock/Logout/Suspend/Hibernate/Reboot/Shutdown (keys L E S H R P, arrows+Enter, Esc/click-outside closes; Reboot/Shutdown need a second press). `qs ipc call power toggle|open|close`.
+- `Theme.qml` (singleton: colours match waybar, Nerd Font glyph helper), `Slider.qml`, `shell.qml` (IpcHandlers). **Every component must be listed in `qmldir`** or it fails with "X is not a type".
+- Quickshell live-reloads on save (a reload hides open popups). Run `qs` in a terminal to see load errors/logs; dev docs are the local types in `/usr/lib/qt6/qml/Quickshell/**/*.qmltypes` (authoritative for the installed version) and quickshell.org/docs/v0.3.2.
+- Gotchas (verified): IPC function names must not be `show` (collides with the `qs ipc show` subcommand; use open/close/toggle). PipeWire playback streams report `isSink = true` like hardware sinks — filter apps on `properties["media.class"] === "Stream/Output/Audio"` and hardware outputs on `!isStream && isSink && audio`. `properties` and volume are only valid on nodes bound via `PwObjectTracker { objects: Pipewire.nodes.values }`. Glyphs above U+FFFF must be built with `String.fromCodePoint` (heredocs/JSON drop literal private-use glyphs). Popup debounce: the click that closes a popup via `HyprlandFocusGrab` is the same click on the waybar button, so `toggle()` ignores re-open within 300 ms of closing.
+- Hyprland layer rule `blur-quickshell` (namespace `^qs-`) blurs the popups.
+- The Arch package was built against Qt 6.12.0 while the system is 6.12.1 (quickshell warns "likely to cause crashes"). Not migrating the bar to Quickshell until it is rebuilt; Waybar stays the bar.
+- Never test the power menu by sending keys/clicks while it is open: they run real `systemctl` actions. Only test open/close over IPC.
+
 ## Open items
-- Waybar looks "off" after migration — not yet investigated.
-- Commit the new config via `dotconf` once confirmed working after a fresh login (autostart + uwsm env untested at time of writing).
+- Commit the waybar overhaul + quickshell popups via `dotconf` (add `.config/quickshell`, `.config/waybar`, `.local/bin/waybar-style`). Pick a final bar style first.
+- User still has to uninstall rofi (needs sudo): `sudo pacman -Rns rofi rofi-calc`, then delete `~/.config/rofi` and `~/.config/rofi.kabaww`.
+- Untested interactions (need a human): Esc / click-outside to close the mixer, clicking an output to switch, and the power menu's keys and mouse.
+- `scripts/initial-focus.sh` forces DP-3 -> workspace 1 and HDMI-A-1 -> workspace 4 at login (Hyprland otherwise leaves HDMI-A-1 on an auto-created empty workspace). Verify it on next fresh login.

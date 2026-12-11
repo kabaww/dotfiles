@@ -1,0 +1,5 @@
+/* Floating: one rounded bar, inset to match the window gaps (see layout-floating.jsonc). */
+window#waybar {
+	background-color: @bar-color;
+	border-radius: 10px;
+}
