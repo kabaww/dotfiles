@@ -3,3 +3,5 @@
 .config/waybar/style.css
 .config/waybar/layout.jsonc
 .config/waybar/.style
+.config/sketchybar/.style
+.config/sketchybar/.color

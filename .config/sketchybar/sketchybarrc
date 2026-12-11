@@ -7,14 +7,22 @@ source $HOME/.config/sketchybar/icons.sh
 export FONT="SF Pro"
 export NERD_FONT="SFMono Nerd Font"
 
-sketchybar --bar height=32        \
-                 blur_radius=10   \
-                 position=top     \
-                 padding_left=15  \
-                 padding_right=15 \
-		 padding_bottom=10 \
-                 color=$BAR_COLOR \
-                 shadow=on
+# Bar style: flat | floating | islands (same set as Waybar on calisto).
+# Switch with `sketchybar-style <name>`; the choice is kept in .style (gitignored).
+# islands: the pills touch the top and outer screen edges (notch look). SketchyBar
+# can't round single corners, so the bar is 10 (= corner radius) wider than the
+# screen on each side (margin -10): the outer rounded corners land off-screen.
+# outer_pad adds those 10 back so the content keeps 8 of padding.
+STYLE=$(cat "$HOME/.config/sketchybar/.style" 2>/dev/null)
+outer_pad=8
+case "$STYLE" in
+	flat)     bar=(color=$BAR_COLOR blur_radius=10 shadow=on  margin=0 corner_radius=0  padding_left=7 padding_right=7) ;;
+	floating) bar=(color=$BAR_COLOR blur_radius=10 shadow=on  margin=8 corner_radius=10 padding_left=0 padding_right=0) ;;
+	*)        STYLE=islands
+	          outer_pad=18  # 8 + the 10 the bar sticks out past each screen edge
+	          bar=(color=$TRANSPARENT blur_radius=0 shadow=off margin=-10 corner_radius=0  padding_left=0 padding_right=0) ;;
+esac
+sketchybar --bar height=32 position=top "${bar[@]}"
 
 sketchybar --default updates=when_shown                       \
                      drawing=on                               \
@@ -27,12 +35,18 @@ sketchybar --default updates=when_shown                       \
                      icon.padding_left=4                      \
                      icon.padding_right=4
 
+# Invisible spacer: inner padding at the ends of a pill
+pad() { sketchybar --add item "$1" "$2" --set "$1" width="${3:-8}" icon.drawing=off label.drawing=off; }
+
 # left items
+pad island.left.start left "$outer_pad"
 source $ITEM_DIR/apple.sh
 source $ITEM_DIR/aerospace.sh
 source $ITEM_DIR/window_title.sh
+pad island.left.end left
 
-# right items
+# right items (added right to left)
+pad island.right.start right "$outer_pad"
 source $ITEM_DIR/clock.sh
 source $ITEM_DIR/battery.sh
 # source $ITEM_DIR/wifi.sh
@@ -40,6 +54,25 @@ source $ITEM_DIR/cpu.sh
 source $ITEM_DIR/ram.sh
 source $ITEM_DIR/disk.sh
 source $ITEM_DIR/network.sh
+pad island.right.end right
+
+# The pills (islands only; the brackets exist in every style so switching is just a reload)
+[ "$STYLE" = islands ] && pill_on=on || pill_on=off
+pill=(
+	background.color=$PILL_COLOR
+	background.corner_radius=10
+	# Notch look: taller than the bar and shifted up, so the top edge and top
+	# corners are cut off by the screen edge; only the bottom corners show round.
+	# Bottom edge = bar bottom (32): centre at 32 - 52/2 = 6, i.e. 10 above the
+	# bar centre (16).
+	background.height=52
+	background.y_offset=10
+	background.drawing=$pill_on
+)
+sketchybar --add bracket island.left '/island\.left\..*/' apple.logo '/aerospace\..*/' workspace_display space_separator window_title \
+           --set island.left "${pill[@]}"                                                                                            \
+           --add bracket island.right '/island\.right\..*/' clock battery '/cpu\..*/' memory memorylabel disk disklabel '/network\..*/' \
+           --set island.right "${pill[@]}"
 
 sketchybar --update
 

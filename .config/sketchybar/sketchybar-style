@@ -1,0 +1,12 @@
+#!/bin/sh
+# Usage: sketchybar-style <flat|floating|islands>
+# Saves the bar style to .style (read by sketchybarrc) and reloads SketchyBar.
+# Same names as waybar-style on calisto.
+d="$HOME/.config/sketchybar"
+case "$1" in
+	flat | floating | islands) ;;
+	*) echo "usage: sketchybar-style <flat|floating|islands>   (current: $(cat "$d/.style" 2>/dev/null || echo islands))"; exit 1 ;;
+esac
+echo "$1" > "$d/.style"
+sketchybar --reload
+echo "sketchybar style: $1"

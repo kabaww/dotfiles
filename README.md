@@ -32,7 +32,7 @@ Then, per machine:
 
 - **Both:** install oh-my-zsh + powerlevel10k, a Nerd Font (JetBrainsMono Nerd Font), and tmux plugins via TPM (`prefix + I`; plugins are not tracked).
 - **calisto:** install Hyprland, waybar, quickshell, uwsm, dunst, copyq, blueman; run `waybar-style islands` once (it generates the gitignored `style.css`, `layout.jsonc` and `.style`); run `hl-check` after any Hyprland edit.
-- **ganymede:** install yabai, sketchybar, borders, aerospace.
+- **ganymede:** install yabai, sketchybar, borders, aerospace. Bar look: `sketchybar-style flat|floating|islands` (default islands) and `sketchybar-color teal|black` (default teal); the choices are kept in the gitignored `.config/sketchybar/.style` and `.color`.
 
 ## How the two machines share files
 
@@ -50,13 +50,13 @@ Then, per machine:
 | `.config/uwsm/` | Session environment variables |
 | `.config/sketchybar/`, `yabai/`, `borders/`, `.aerospace.toml` | macOS desktop |
 | `.config/tmux/`, `kitty/`, `ghostty/`, `dunst/` | Terminal and notifications |
-| `.local/bin/` | Small helpers: `hl-check`, `waybar-style` |
+| `.local/bin/` | Small helpers: `hl-check`, `waybar-style`, `sketchybar-style`, `sketchybar-color` |
 | `.config/CLAUDE.md` | Repo-wide notes for Claude Code (kept out of `~` so it is not loaded in every project) |
 | `.claude/statusline.sh` | Claude Code status line (add `statusLine` to `~/.claude/settings.json` to use it) |
 
 ## Not tracked on purpose
 
-`.zshrc.local`, `.config/tmux/plugins/`, the generated `.config/waybar/style.css`, `layout.jsonc` and `.style` (all written by `waybar-style`), `~/.gitconfig`.
+`.zshrc.local`, `.config/tmux/plugins/`, the generated `.config/waybar/style.css`, `layout.jsonc` and `.style` (all written by `waybar-style`), `.config/sketchybar/.style` and `.color` (written by `sketchybar-style` / `sketchybar-color`), `~/.gitconfig`.
 
 ## Known gap
 

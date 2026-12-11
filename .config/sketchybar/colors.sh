@@ -19,6 +19,15 @@ export WHITE=0xffffffff
 export BAR_COLOR=0xaa001f30
 export ITEM_BG_COLOR=0xff003547
 export ACCENT_COLOR=0xff2cf9ed
+# Background colour: the bar (flat/floating) or the pills (islands).
+# Switch with `sketchybar-color <name>`; the choice is kept in .color (gitignored).
+#   teal:  Waybar colours (islands pill rgba(0,31,48,.62), a bit more opaque here
+#          because macOS can't blur behind the pills)
+#   black: pitch black, matches the notch
+case "$(cat "$HOME/.config/sketchybar/.color" 2>/dev/null)" in
+	black) export BAR_COLOR=0xff000000 PILL_COLOR=0xff000000 ;;
+	*)     export PILL_COLOR=0xcc001f30 ;;  # teal: BAR_COLOR from the scheme above
+esac
 
 # -- Gray Scheme --
 # export BAR_COLOR=0xff101314

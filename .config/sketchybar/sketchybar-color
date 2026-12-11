@@ -1,0 +1,12 @@
+#!/bin/sh
+# Usage: sketchybar-color <teal|black>
+# Saves the background colour to .color (read by colors.sh) and reloads
+# SketchyBar. Applies to the bar in flat/floating and to the pills in islands.
+d="$HOME/.config/sketchybar"
+case "$1" in
+	teal | black) ;;
+	*) echo "usage: sketchybar-color <teal|black>   (current: $(cat "$d/.color" 2>/dev/null || echo teal))"; exit 1 ;;
+esac
+echo "$1" > "$d/.color"
+sketchybar --reload
+echo "sketchybar color: $1"
