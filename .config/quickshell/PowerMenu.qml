@@ -11,7 +11,7 @@ PanelWindow {
 	id: win
 
 	visible: false
-	color: Qt.rgba(0, 0.03, 0.05, 0.72)
+	color: Qt.rgba(0, 0.02, 0.035, 0.80)
 	exclusionMode: ExclusionMode.Ignore
 	WlrLayershell.layer: WlrLayer.Overlay
 	WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive

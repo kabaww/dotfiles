@@ -35,7 +35,8 @@ hl.window_rule({
 })
 
 -- Layer rules
-hl.layer_rule({ name = "blur-quickshell", match = { namespace = "^qs-" }, blur = true, ignore_alpha = 0.05 })
-hl.layer_rule({ name = "blur-waybar", match = { namespace = "waybar" }, blur = true, ignore_alpha = 0.3 })
+hl.layer_rule({ name = "blur-quickshell", match = { namespace = "^qs-.*$" }, blur = true, ignore_alpha = 0.05 })
+-- Bars are named in waybar/config.jsonc ("main"/"secondary"), which becomes the layer namespace.
+hl.layer_rule({ name = "blur-waybar", match = { namespace = "^(main|secondary|waybar)$" }, blur = true, ignore_alpha = 0.3 })
 hl.layer_rule({ name = "blur-vicinae", match = { namespace = "vicinae" }, blur = true, ignore_alpha = 0 })
 hl.layer_rule({ name = "blur-notifications", match = { namespace = "notifications" }, blur = true })
