@@ -100,27 +100,32 @@ tooltip label {
 #custom-media-title,
 #custom-media-artist {
 	margin-left: 6px;
+	margin-right: 10px; /* margin, not padding: keeps the line clear of the pill's rounded corner */
 	padding-left: 12px;
-	padding-right: 10px;
 	border-left: 1px solid rgba(255, 255, 255, 0.15);
 }
-/* Keep the progress line to the text width (it would otherwise span the padding). */
+/* The progress line is the bottom edge of the title/artist section: drawn at
+   the bottom of the artist's padding box (= the pill's bottom edge), spanning
+   from the divider to the right end of the section. */
 #custom-media-artist {
-	background-origin: content-box;
-	background-clip: content-box;
+	background-origin: padding-box;
+	background-clip: padding-box;
 }
 #custom-media-title,
 #custom-media-artist {
 	min-width: 210px;
 }
+/* title padding-top 4px, artist margin-top -2px + padding-bottom 4px: the stack
+   fills the 34px islands pill exactly, text centred, progress line on the bottom edge. */
 #custom-media-title {
 	font-size: 12px;
-	padding-top: 1px;
+	padding-top: 4px;
 }
 #custom-media-artist {
 	font-size: 10px;
 	font-weight: normal;
 	opacity: 0.75;
+	margin-top: -2px; /* tighter title/artist gap (GTK3 has no line-height) */
 	padding-bottom: 4px;
 }
 #custom-media-title.paused,
@@ -136,127 +141,127 @@ tooltip label {
 	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
 	background-repeat: no-repeat;
 	background-position: left bottom, left bottom;
-	background-size: 0% 2px, 100% 2px;
+	background-size: 0% 1px, 100% 1px;
 }
 #custom-media-artist.p5 {
 	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
 	background-repeat: no-repeat;
 	background-position: left bottom, left bottom;
-	background-size: 5% 2px, 100% 2px;
+	background-size: 5% 1px, 100% 1px;
 }
 #custom-media-artist.p10 {
 	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
 	background-repeat: no-repeat;
 	background-position: left bottom, left bottom;
-	background-size: 10% 2px, 100% 2px;
+	background-size: 10% 1px, 100% 1px;
 }
 #custom-media-artist.p15 {
 	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
 	background-repeat: no-repeat;
 	background-position: left bottom, left bottom;
-	background-size: 15% 2px, 100% 2px;
+	background-size: 15% 1px, 100% 1px;
 }
 #custom-media-artist.p20 {
 	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
 	background-repeat: no-repeat;
 	background-position: left bottom, left bottom;
-	background-size: 20% 2px, 100% 2px;
+	background-size: 20% 1px, 100% 1px;
 }
 #custom-media-artist.p25 {
 	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
 	background-repeat: no-repeat;
 	background-position: left bottom, left bottom;
-	background-size: 25% 2px, 100% 2px;
+	background-size: 25% 1px, 100% 1px;
 }
 #custom-media-artist.p30 {
 	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
 	background-repeat: no-repeat;
 	background-position: left bottom, left bottom;
-	background-size: 30% 2px, 100% 2px;
+	background-size: 30% 1px, 100% 1px;
 }
 #custom-media-artist.p35 {
 	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
 	background-repeat: no-repeat;
 	background-position: left bottom, left bottom;
-	background-size: 35% 2px, 100% 2px;
+	background-size: 35% 1px, 100% 1px;
 }
 #custom-media-artist.p40 {
 	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
 	background-repeat: no-repeat;
 	background-position: left bottom, left bottom;
-	background-size: 40% 2px, 100% 2px;
+	background-size: 40% 1px, 100% 1px;
 }
 #custom-media-artist.p45 {
 	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
 	background-repeat: no-repeat;
 	background-position: left bottom, left bottom;
-	background-size: 45% 2px, 100% 2px;
+	background-size: 45% 1px, 100% 1px;
 }
 #custom-media-artist.p50 {
 	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
 	background-repeat: no-repeat;
 	background-position: left bottom, left bottom;
-	background-size: 50% 2px, 100% 2px;
+	background-size: 50% 1px, 100% 1px;
 }
 #custom-media-artist.p55 {
 	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
 	background-repeat: no-repeat;
 	background-position: left bottom, left bottom;
-	background-size: 55% 2px, 100% 2px;
+	background-size: 55% 1px, 100% 1px;
 }
 #custom-media-artist.p60 {
 	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
 	background-repeat: no-repeat;
 	background-position: left bottom, left bottom;
-	background-size: 60% 2px, 100% 2px;
+	background-size: 60% 1px, 100% 1px;
 }
 #custom-media-artist.p65 {
 	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
 	background-repeat: no-repeat;
 	background-position: left bottom, left bottom;
-	background-size: 65% 2px, 100% 2px;
+	background-size: 65% 1px, 100% 1px;
 }
 #custom-media-artist.p70 {
 	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
 	background-repeat: no-repeat;
 	background-position: left bottom, left bottom;
-	background-size: 70% 2px, 100% 2px;
+	background-size: 70% 1px, 100% 1px;
 }
 #custom-media-artist.p75 {
 	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
 	background-repeat: no-repeat;
 	background-position: left bottom, left bottom;
-	background-size: 75% 2px, 100% 2px;
+	background-size: 75% 1px, 100% 1px;
 }
 #custom-media-artist.p80 {
 	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
 	background-repeat: no-repeat;
 	background-position: left bottom, left bottom;
-	background-size: 80% 2px, 100% 2px;
+	background-size: 80% 1px, 100% 1px;
 }
 #custom-media-artist.p85 {
 	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
 	background-repeat: no-repeat;
 	background-position: left bottom, left bottom;
-	background-size: 85% 2px, 100% 2px;
+	background-size: 85% 1px, 100% 1px;
 }
 #custom-media-artist.p90 {
 	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
 	background-repeat: no-repeat;
 	background-position: left bottom, left bottom;
-	background-size: 90% 2px, 100% 2px;
+	background-size: 90% 1px, 100% 1px;
 }
 #custom-media-artist.p95 {
 	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
 	background-repeat: no-repeat;
 	background-position: left bottom, left bottom;
-	background-size: 95% 2px, 100% 2px;
+	background-size: 95% 1px, 100% 1px;
 }
 #custom-media-artist.p100 {
 	background-image: linear-gradient(@accent, @accent), linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
 	background-repeat: no-repeat;
 	background-position: left bottom, left bottom;
-	background-size: 100% 2px, 100% 2px;
+	background-size: 100% 1px, 100% 1px;
 }
 
 /* ---- Right: two-line stat blocks ---- */
