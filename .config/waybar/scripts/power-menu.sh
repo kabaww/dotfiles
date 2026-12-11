@@ -13,13 +13,13 @@ chosen=$(echo -e "$options" | rofi -dmenu -p "Power actions" -matching fuzzy -li
 
 case "$chosen" in
     "Lock Screen")
-	hyprlock || hyprctl dispatch exit
+	hyprlock || hyprctl dispatch 'hl.dsp.exit()'
 	;;
     Logout)
-        hyprctl dispatch exit
+        hyprctl dispatch 'hl.dsp.exit()'
         ;;
     Hibernate)
-        hyprctl dispatch dpms off && hyprlock && sleep 2 && systemctl hibernate
+        hyprctl dispatch 'hl.dsp.dpms({ action = "off" })' && hyprlock && sleep 2 && systemctl hibernate
     ;;
     Reboot)
         systemctl reboot

@@ -1,0 +1,12 @@
+# Sourced by uwsm before the compositor starts (all compositors).
+export XCURSOR_THEME=WhiteSur-cursors
+export XCURSOR_SIZE=24
+
+# NVIDIA
+export LIBVA_DRIVER_NAME=nvidia
+export GBM_BACKEND=nvidia-drm
+export __GLX_VENDOR_LIBRARY_NAME=nvidia
+
+# Qt
+export QT_QPA_PLATFORMTHEME=qt6ct
+export QT_STYLE_OVERRIDE=kvantum

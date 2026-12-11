@@ -1,0 +1,3 @@
+# Hyprland-only (sourced after ./env)
+export HYPRCURSOR_THEME=WhiteSur-cursors
+export HYPRCURSOR_SIZE=24
